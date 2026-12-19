@@ -688,7 +688,7 @@ function statusClsOf(t) { if (t.status === 'done') return ['done', '已完成'];
 function teamHtml(s) {
   const lead = leadInfo(s);
   const modeName = s.flow === 'quick' ? '主理人 · 单兵直做' : s.flow === 'full' ? '主理人 · 队长（精工）' : '主理人 · 队长';
-  const elapsed = s.startedAt ? fmtElapsed(s.startedAt, s.endedAt || (isActiveState(s.state) ? null : s.updated)) : '';
+  const elapsed = s.startedAt && !isActiveState(s.state) ? fmtElapsed(s.startedAt, s.endedAt || s.updated) : '';
   let html = `<div class="agent-card lead ${lead.cls === 'working' ? 'working' : ''}" data-agent="lead">
     <div class="agent-top"><div class="avatar lead-avatar"><img src="/assets/alan-avatar.png" alt="阿蓝"></div><div class="agent-id"><div class="agent-name">阿蓝</div><div class="agent-role">${esc(modeName)}</div></div><div class="agent-state ${lead.cls}">${lead.cls === 'working' ? '<span class="spinner"></span>' : ''}${esc(lead.label)}</div></div>
     <div class="agent-activity" title="${esc(lead.activity)}">${esc(lead.activity)}</div>
@@ -885,7 +885,9 @@ function renderDrawer(forceScroll = false) {
   const isLead = key === 'lead';
   const avatar = isLead ? `<div class="avatar lead-avatar" style="width:50px;height:50px"><img src="/assets/alan-avatar.png" alt="阿蓝"></div>` : `<div class="avatar" style="--hue:${d.hue};width:50px;height:50px;font-size:24px">${d.emoji}</div>`;
   const events = S.events.filter((e) => e.actor === key && ['thinking', 'text', 'tool_call', 'tool_result', 'mock_actor'].includes(e.type));
-  const items = events.map(eventToFeedItem).filter(Boolean).join('');
+  const feedItems = events.map(eventToFeedItem).filter(Boolean);
+  const items = feedItems.join('');
+  const stamp = `${S.runId}|${key}`;
   const root = $('#modalRoot'); root.classList.add('open');
   const existing = root.querySelector('.drawer'); const body = root.querySelector('.drawer-feed');
   let stick = true; if (body) stick = body.scrollHeight - body.scrollTop - body.clientHeight < 100;
@@ -896,10 +898,28 @@ function renderDrawer(forceScroll = false) {
     <div class="drawer-note">🎞 这是${isLead ? '阿蓝' : '子代理'}这一轮的实时工作日志（思考 · 工具调用 · 发言摘录）；完整产物与交接文档在任务档案里。</div>
   </aside></div>`;
   if (existing && !forceScroll) {
-    const prevScroll = body ? body.scrollTop : 0;
-    if (body) { body.innerHTML = items || `<div class="feed-empty">…</div>`; body.scrollTop = stick ? body.scrollHeight : prevScroll; }
-    const meta = root.querySelector('.drawer-meta'); if (meta) meta.innerHTML = `<span class="agent-state ${cls}">${cls === 'working' || cls === 'starting' ? '<span class="spinner"></span>' : ''}${esc(label)}</span><span class="muted" style="font-size:12px">${esc(clip(activity, 110))}</span>`;
-  } else { root.innerHTML = html; root.classList.add('open'); const nb = root.querySelector('.drawer-feed'); if (nb) nb.scrollTop = nb.scrollHeight; }
+    // 只在真正有新内容时增量更新，绝不每 750ms 重建整个列表（否则每条 .feed-item 的 fadeIn 会重播 → 整块一闪一闪）
+    const metaHtml = `<span class="agent-state ${cls}">${cls === 'working' || cls === 'starting' ? '<span class="spinner"></span>' : ''}${esc(label)}</span><span class="muted" style="font-size:12px">${esc(clip(activity, 110))}</span>`;
+    const meta = root.querySelector('.drawer-meta');
+    if (meta && meta.__sig !== metaHtml) { meta.__sig = metaHtml; meta.innerHTML = metaHtml; }
+    if (!body) return;
+    if (S.drawerStamp !== stamp) { S.drawerStamp = stamp; S.drawerShown = 0; body.innerHTML = ''; stick = true; }
+    const fresh = feedItems.slice(S.drawerShown || 0);
+    if (fresh.length) {
+      const empty = body.querySelector('.feed-empty'); if (empty) empty.remove();
+      body.insertAdjacentHTML('beforeend', fresh.join(''));
+      while (body.children.length > 500) body.firstElementChild.remove();
+      S.drawerShown = (S.drawerShown || 0) + fresh.length;
+    }
+    if (!feedItems.length && !body.querySelector('.feed-empty')) {
+      body.innerHTML = `<div class="feed-empty">${cls === 'working' || cls === 'starting' ? '刚接令，马上就有动作…' : '这里还没有记录。'}</div>`;
+    }
+    if (stick) body.scrollTop = body.scrollHeight;
+  } else {
+    root.innerHTML = html; root.classList.add('open');
+    const nb = root.querySelector('.drawer-feed'); if (nb) nb.scrollTop = nb.scrollHeight;
+    S.drawerStamp = stamp; S.drawerShown = feedItems.length;
+  }
 }
 
 /* ---------------- 模态框 ---------------- */
