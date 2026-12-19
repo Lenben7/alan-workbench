@@ -1,10 +1,30 @@
+[简体中文](README.md) | English
+
 # alan-workbench
+
+> **💡 A quick note: why "Alan Workbench"?**
+> **Alan (阿蓝, literally "Blue")** is the name of the AI agent behind this project. She isn't a faceless script: her personality and working habits grew out of real tasks, mistakes, and corrections over time. She *is* the lead agent of this workbench — you give her one sentence, and she reads it, breaks it down, assigns native DSH subagents, tracks their progress, runs the review, and hands the result back to you. The workbench is named after her because what works here isn't an anonymous pipeline: it's an AI team captain with a name, a memory, and a team.
 
 > Tell 阿蓝 (Alan) what you want in one sentence. She breaks it down, **spawns native DSH subagents** as a small team, keeps everyone in their lane through file handoffs, independently audits the result — and hands you something that actually works. Comes with a local visual UI that non-technical users can drive.
 
 ![Home](docs/screenshot-home.png)
 
 This is the AI-native sequel to [collab-workbench](https://github.com/Lenben7/collab-workbench): the same **file handoff · state machine · full audit trail · history snapshots · per-job file lock · local-only UI** ideas, but instead of three separate CLIs trading files, **one DSH lead agent (Alan) commands a team of subagents it spawns with DSH's native `subagent` tool.**
+
+## What it looks like
+
+| Home: one sentence + three modes | Job page: the team, live feed and deliverables |
+|---|---|
+| ![Home](docs/screenshot-home.png) | ![Team collaboration](docs/screenshot-team.png) |
+
+The job page keeps **process** and **result** side by side:
+
+- **Team**: one card for Alan (the lead) plus one for every subagent (researcher / designer / builder / reviewer / auditor …). Each card shows what that agent is doing right now; click it to open the agent's own work log drawer.
+- **Live feed**: who was delegated what, which files are being written, and each review verdict (PASS/FAIL).
+- **Deliverables**: Alan's final hand-off note in Markdown.
+- **Files**: the real artifacts in the project folder. HTML files preview directly in an iframe (small games/tools are playable on the spot), images/text/audio/video preview too, and one button opens the folder in Explorer.
+- **Process archive**: `00-spec.md`, `10-impl.md`, `20-review.md`, `90-decision.md`, revision feedback and history snapshots — all visible and traceable.
+- Top-right actions: Stop while running; Accept / Ask for changes after delivery; Rerun after a failure; Archive only moves a job out of the list and never deletes files.
 
 ## What you get
 
