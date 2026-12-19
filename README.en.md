@@ -7,7 +7,7 @@
 
 > Tell 阿蓝 (Alan) what you want in one sentence. She breaks it down, **spawns native DSH subagents** as a small team, keeps everyone in their lane through file handoffs, independently audits the result — and hands you something that actually works. Comes with a local visual UI that non-technical users can drive.
 
-![Home](docs/screenshot-home.png)
+![Home](docs/screenshot-home-en.png)
 
 This is the AI-native sequel to [collab-workbench](https://github.com/Lenben7/collab-workbench): the same **file handoff · state machine · full audit trail · history snapshots · per-job file lock · local-only UI** ideas, but instead of three separate CLIs trading files, **one DSH lead agent (Alan) commands a team of subagents it spawns with DSH's native `subagent` tool.**
 
@@ -15,7 +15,7 @@ This is the AI-native sequel to [collab-workbench](https://github.com/Lenben7/co
 
 | Home: one sentence + three modes | Job page: the team, live feed and deliverables |
 |---|---|
-| ![Home](docs/screenshot-home.png) | ![Team collaboration](docs/screenshot-team.png) |
+| ![Home](docs/screenshot-home-en.png) | ![Team collaboration](docs/screenshot-team-en.png) |
 
 The job page keeps **process** and **result** side by side:
 
@@ -25,6 +25,7 @@ The job page keeps **process** and **result** side by side:
 - **Files**: the real artifacts in the project folder. HTML files preview directly in an iframe (small games/tools are playable on the spot), images/text/audio/video preview too, and one button opens the folder in Explorer.
 - **Process archive**: `00-spec.md`, `10-impl.md`, `20-review.md`, `90-decision.md`, revision feedback and history snapshots — all visible and traceable.
 - Top-right actions: Stop while running; Accept / Ask for changes after delivery; Rerun after a failure; Archive only moves a job out of the list and never deletes files.
+- **Bilingual UI**: a `中文 / EN` switch sits under the sidebar (in the top bar on mobile). Your choice is remembered, or append `&lang=en` to the URL to force a language for that visit. Interface chrome, states, buttons and hints switch; AI output and process documents keep their original language. Security notes are available in [English](SECURITY.en.md) and [Chinese](SECURITY.md).
 
 ## What you get
 
@@ -71,7 +72,7 @@ CLI: `check | list | new | run | revise | accept | status | show | history | arc
 npm test
 ```
 
-Fully offline (mock engine, isolated temp root): 11 tests covering verdict parsing, job creation, team flow, quick flow, full flow FAIL→auto-revise→PASS, audit-limit escalation, FAIL acceptance policy, human revision on the same session, concurrency lock and archive-move-only. The UI was also driven end-to-end through headless Edge + CDP (17/17 checks).
+Fully offline (mock engine, isolated temp root): 11 tests covering verdict parsing, job creation, team flow, quick flow, full flow FAIL→auto-revise→PASS, audit-limit escalation, FAIL acceptance policy, human revision on the same session, concurrency lock and archive-move-only. The UI was also driven end-to-end through headless Edge + CDP: Chinese UI 17/17 checks; bilingual UI 25/25 (default Chinese, switch to EN across home / job page / team cards / live feed / files / archive / drawer / buttons, persistence across reload, `&lang=zh|en`, preserving typed input, same event count after switching, zero JS exceptions).
 
 ## Caveats
 
@@ -80,4 +81,4 @@ Fully offline (mock engine, isolated temp root): 11 tests covering verdict parsi
 - `workspace-write` is a sandbox boundary, not a guarantee against a determined program run by the AI; don't point it at sensitive/production folders without backups.
 - Subagents share the lead's sandbox mode; the separate auditor in `full` mode is the hard read-only second pair of eyes.
 
-MIT © 2026 Lenben7. See `AGENTS.md` (protocol), `SECURITY.md`, `CHANGELOG.md`.
+MIT © 2026 Lenben7. See `AGENTS.md` (protocol), [SECURITY.en.md](SECURITY.en.md) / [SECURITY.md](SECURITY.md) (Chinese), `CHANGELOG.md`.
