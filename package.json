@@ -1,0 +1,15 @@
+{
+  "name": "alan-workbench",
+  "version": "0.1.0",
+  "description": "阿蓝工作台：一句话交给阿蓝，她拆解任务、下发 DSH 原生子代理分工协作，带可视化界面与文件交接审计。",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "start": "node bin/studio.mjs",
+    "check": "node bin/hub.mjs check",
+    "test": "node --test tests/hub.test.mjs"
+  },
+  "author": "Lenben7",
+  "license": "MIT"
+}

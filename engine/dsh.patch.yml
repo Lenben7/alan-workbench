@@ -1,0 +1,5 @@
+# 阿蓝工作台专用的 headless 覆盖层（不改用户的 DSH profile）：
+# 用户 headless profile 里挂的 stylekit MCP 在部分机器上 npx 缓存坏了会刷错误日志，
+# 工作台用不到它，关掉让 stderr 干净。
+- id: cc-switch-mcp-stylekit
+  disabled: true

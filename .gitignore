@@ -1,0 +1,11 @@
+# 运行时数据与密钥不进仓库
+.env
+.studio.json
+workbench.config.json
+jobs/*
+!jobs/.gitkeep
+workspace/*
+!workspace/.gitkeep
+!assets/sample/**
+node_modules/
+*.log

@@ -1,0 +1,7 @@
+{
+  "engine": "dsh",
+  "dshRoot": "C:\\Work\\AIWorkStation\\DSH",
+  "profile": "headless",
+  "timeoutMs": { "lead": 1200000, "audit": 600000 },
+  "audit": { "maxRounds": 2 }
+}
